@@ -68,7 +68,11 @@ Future<void> savetask()async{
     }
   }
 
-  void myaleartdialoge(context) {
+  void myaleartdialoge(context , {index}) {
+  if(index != null)
+    newtaskcontroller.text = todolist[index]['text'].toString();
+
+
     showDialog(
       context: context,
       builder: (context) {
@@ -85,7 +89,7 @@ Future<void> savetask()async{
                     TextFormField(
                       controller: newtaskcontroller,
                      decoration: InputDecoration(
-                       labelText: 'Enter Task',
+                       labelText: index == null ? 'Enter Task' : 'Edit Task',
                        border: OutlineInputBorder()
                      ),
                     ),
@@ -93,15 +97,25 @@ Future<void> savetask()async{
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        MyButtons(text: 'save', ontap: () {
+                        MyButtons(text: index == null ? 'Save' : 'Edit Save', ontap: () {
+                          if(index != null) {
+                            todolist[index]['text'] = newtaskcontroller.text
+                                .toString();
 
+                          }else{
                           todolist.add({"text": newtaskcontroller.text, "done": false});
+                          }
+
+
+
                           newtaskcontroller.clear();
                           setState(() {
                           });
                           savetask();
                           Navigator.pop(context);
-                        },),
+                        },
+
+                        ),
                         MySizedBox(width: 8),
                         MyButtons(text: 'Cancel', ontap: () {
                           Navigator.pop(context);
@@ -126,7 +140,8 @@ Future<void> savetask()async{
         backgroundColor: Colors.yellow,
         child: Icon(Icons.add),
         onPressed: () {
-          myaleartdialoge(context);
+          newtaskcontroller.clear();
+          myaleartdialoge(context , index: null);
         },
       ),
 
@@ -146,13 +161,15 @@ Future<void> savetask()async{
                     todolist[index]['done'] = value;
                     savetask();
 
-                  }, onpressed: (BuildContext p1) {
+                  }, onpressed1: (BuildContext p1) {
                     todolist.removeAt(index);
                     setState(() {
 
                     });
                     savetask();
-                    },
+                    }, onpressed2: (BuildContext p1) {
+                  myaleartdialoge(context , index: index);
+                },
                 );
               },
             ),

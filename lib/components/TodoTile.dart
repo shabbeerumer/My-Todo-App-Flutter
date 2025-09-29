@@ -5,8 +5,9 @@ class TodoTile extends StatefulWidget {
   final String text;
   final bool ischecked;
   final Function(bool?)? onChanged;
-  final Function(BuildContext)? onpressed;
-  TodoTile({super.key , required this.text , required this.ischecked , required this.onChanged, required this.onpressed});
+  final Function(BuildContext)? onpressed1;
+  final Function(BuildContext)? onpressed2;
+  TodoTile({super.key , required this.text , required this.ischecked , required this.onChanged, required this.onpressed1 , required this.onpressed2 ,});
 
   @override
   State<TodoTile> createState() => _TodoTileState();
@@ -27,10 +28,18 @@ class _TodoTileState extends State<TodoTile> {
           children:  [
             // A SlidableAction can have an icon and/or a label.
             SlidableAction(
-              onPressed: widget.onpressed,
+              onPressed: widget.onpressed1,
               backgroundColor: Color(0xFFFE4A49),
               foregroundColor: Colors.white,
               icon: Icons.delete,
+
+            ),
+
+            SlidableAction(
+              onPressed: widget.onpressed2,
+              backgroundColor: Colors.green,
+              foregroundColor: Colors.white,
+              icon: Icons.edit,
 
             ),
           ],
